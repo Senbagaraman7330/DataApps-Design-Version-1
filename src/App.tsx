@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import Lenis from 'lenis';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
+import GradualBlur from './components/GradualBlur';
 import StatisticsSection from './components/StatisticsSection';
 import AboutVisionMissionSection from './components/AboutVisionMissionSection';
 import ServicesShowcaseSection from './components/ServicesShowcaseSection';
@@ -43,7 +44,10 @@ function App() {
     };
   }, []);
   return (
-    <div className="min-h-screen bg-brand-bg-dark font-body antialiased text-white overflow-hidden">
+    <div className="min-h-screen bg-brand-bg-dark font-body antialiased text-white overflow-hidden relative">
+      {/* Global Scroll blur overlay transitions */}
+      <GradualBlur preset="page-footer" zIndex={40} />
+
       {/* Floating Navbar */}
       <Navbar />
 
